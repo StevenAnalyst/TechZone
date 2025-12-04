@@ -1,0 +1,127 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Sitio Sin Estilo</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <style>
+        body {
+            background-color: #d0d0d0; /* gris opaco feo */
+            font-family: "Arial";
+        }
+
+        /* NAVBAR FEÍTA */
+        .navbar-custom {
+            background: #7a7a7a; /* gris triste */
+            border-bottom: 3px solid #444;
+        }
+
+            .navbar-custom .navbar-brand {
+                color: yellow; /* feo a propósito */
+                font-weight: normal;
+                font-size: 1.2rem;
+            }
+
+            .navbar-custom .nav-link {
+                color: black !important;
+                font-weight: bold;
+            }
+
+                .navbar-custom .nav-link:hover {
+                    color: red !important;
+                    text-decoration: underline;
+                }
+
+        /* CONTENIDO */
+        .content-container {
+            margin-top: 20px;
+            background: #eeeeee; /* gris pálido */
+            padding: 15px;
+            border: 2px solid #888;
+            border-radius: 0px; /* sin diseño */
+        }
+
+        footer {
+            background: #555;
+            color: #e2e2e2;
+            padding: 10px 0;
+            margin-top: 30px;
+            border-top: 3px solid #333;
+        }
+
+            footer a {
+                color: lime; /* color chillón */
+                font-weight: bold;
+            }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container-fluid">
+
+            <a class="navbar-brand" asp-controller="Home" asp-action="Index">SitioFeo</a>
+
+            <button class="navbar-toggler bg-warning" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarNav" aria-controls="navbarNav"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+
+                <ul class="navbar-nav me-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Clientes" asp-action="Index">Clientes</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Productoes" asp-action="Index">Productos</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Ventas" asp-action="Index">Ventas</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="VentaDetalles" asp-action="Index">Venta Detalles</a>
+                    </li>
+
+                </ul>
+
+                <partial name="_LoginPartial" />
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENIDO -->
+    <div class="container">
+        <div class="content-container">
+            @RenderBody()
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="text-center">
+        <div class="container">
+            &copy; 2025 - Sitio Feo | <a asp-controller="Home" asp-action="Privacy">Privacidad</a>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/js/site.js"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>
